@@ -1105,8 +1105,6 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             printf("temp_dividend after increment: %d\n", temp_dividend);
         } else {
             printf("ELSE STATEMENT: \n");
-            temp_dividend = temp_dividend * r + dividend[i+1]; // FIX: FIGURE OUT HOW TO INTEGRATE THIS CODE
-                                                               // It might actually be fine the way it is
     //      calculation to find how many times the divisor goes into temp_dividend?
     //      this is the point where basic division and conversion takes place?
     //      maybe explore more division algorithm
@@ -1119,6 +1117,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             final_quotient = realloc(final_quotient, final_quotient_cap * sizeof(int)); // Reallocates final_quotient with one more space
             printf("final_quotient[%d] after assingment: %d\n", i, final_quotient[i]);
             final_quotient_cap++;
+            // FIX: SAME CONCEPT FOR CHANGING temp_dividend BUT DIFFERENT FORMULA I THINK
             temp_dividend = temp_dividend * r + dividend[i+1]; // NOTE: NEWLY ADDED
         }
     }
