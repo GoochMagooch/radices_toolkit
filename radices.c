@@ -1118,6 +1118,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             printf("final_quotient[%d] after assingment: %d\n", i, final_quotient[i]);
             final_quotient_cap++;
             // FIX: SAME CONCEPT FOR CHANGING temp_dividend BUT DIFFERENT FORMULA I THINK
+            //      I guess I would just divide temp_dividend by divisor_integer?
             temp_dividend = temp_dividend * r + dividend[i+1]; // NOTE: NEWLY ADDED
         }
     }
