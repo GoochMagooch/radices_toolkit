@@ -1120,6 +1120,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             // FIX: SAME CONCEPT FOR CHANGING temp_dividend BUT DIFFERENT FORMULA I THINK
             //      I guess I would just divide temp_dividend by divisor_integer?
             //      Well in the if statement I'm just trying to add the next digit to temp_dividend. What am I trying to do here?
+            //      The same thing right? But what happens when temp_dividend is divisible by divisor_integer?
             temp_dividend = temp_dividend * r + dividend[i+1]; // NOTE: NEWLY ADDED
         }
     }
