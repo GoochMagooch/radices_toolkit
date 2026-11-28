@@ -1060,10 +1060,13 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     }
     printf("divisor_integer: %d\n", divisor_integer);
 
+    /* commenting out just in case I need it again
     int *final_quotient = malloc(iterator * sizeof(int));
     int final_quotient_cap = 1;
     //      First I need to figure out the length of final_quotient. 
     //      then I need to figure out how to find the appropriate iteration limit to print the elements
+    */
+
     int temp_dividend = dividend[0];
     int len_of_dividend = iterator;
 
@@ -1123,6 +1126,16 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             //      The same thing right? But what happens when temp_dividend is divisible by divisor_integer?
             //      final_quotient will become an int that is incremented in its own way
             temp_dividend = temp_dividend * r + dividend[i+1]; // NOTE: NEWLY ADDED
+            // 200 / 5
+            // First 2 / 5 won't work, 2 becomes 20
+            // 20 / 5 turns into 4, 20 becomes 200
+            // 200 / 5? I don't think so
+            // It's like I would need to perform 200 / 5 but only keep the second digit (0) so 4 is incremented to 40
+            // AAAAAAAAAHHHHHHHHHHHHHHHHHHHHHHH
+            // It doesn't work, but it also wouldn't work with an array. Wouldn't I get [4, 40]?
+            // OH THAT'S WHY I'M GETTING [0, 5, 50] WHEN I PERFORM 100 / 20. IT'S DOING 100 / 2 AND THEN 100 / 5 HMMMMM
+            // So an int probably won't work, then how do I get an array to work?
+            // I feel like I would need to do the same thing as if it was an int: Ln 1133
         }
     }
 
