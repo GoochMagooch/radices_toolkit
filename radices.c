@@ -1125,17 +1125,17 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             //      Well in the if statement I'm just trying to add the next digit to temp_dividend. What am I trying to do here?
             //      The same thing right? But what happens when temp_dividend is divisible by divisor_integer?
             //      final_quotient will become an int that is incremented in its own way
-            temp_dividend = temp_dividend * r + dividend[i+1]; // NOTE: NEWLY ADDED
+            temp_dividend = temp_dividend * r + dividend[i+1];
             // 200 / 5
-            // First 2 / 5 won't work, 2 becomes 20
-            // 20 / 5 turns into 4, 20 becomes 200
-            // 200 / 5? I don't think so
-            // It's like I would need to perform 200 / 5 but only keep the second digit (0) so 4 is incremented to 40
-            // AAAAAAAAAHHHHHHHHHHHHHHHHHHHHHHH
-            // It doesn't work, but it also wouldn't work with an array. Wouldn't I get [4, 40]?
-            // OH THAT'S WHY I'M GETTING [0, 5, 50] WHEN I PERFORM 100 / 20. IT'S DOING 100 / 2 AND THEN 100 / 5 HMMMMM
-            // So an int probably won't work, then how do I get an array to work?
-            // I feel like I would need to do the same thing as if it was an int: Ln 1133
+            //  First 2 / 5 won't work (if clause), 2 becomes 20
+            //  20 / 5 turns into 4 (else clause), 20 becomes 200
+            //  200 / 5? I don't think so
+            //  It's like I would need to perform 200 / 5 but only keep the second digit (0) so 4 is incremented to 40
+            //  AAAAAAAAAHHHHHHHHHHHHHHHHHHHHHHH
+            //  It doesn't work, but it also wouldn't work with an array. Wouldn't I get [4, 40]?
+            //  OH THAT'S WHY I'M GETTING [0, 5, 50] WHEN I PERFORM 100 / 20. IT'S DOING 100 / 2 AND THEN 100 / 5 HMMMMM
+            //  So an int probably won't work, then how do I get an array to work?
+            //  I feel like I would need to do the same thing as if it was an int: Ln 1133
         }
     }
 
@@ -1168,18 +1168,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     //          ...but also 210 (4) / 21 (4) would be 36 (10) / 9 (10) instead of 21 / 7. So 210 (10) / 21 (10) still works
     //          because 36 (10) / 9 (10) is 4(10) or in other words 210 (4) / 21 (4) is 10 (4)
     //          Does this mean I can just divide in base 10 and it'll end up as the correct radices conversion?
-    //      I might need to use calc_mul() to determine how many times a divisor fits into a divident
-
-    // NOTE: if the dividend is 10010 and the first operation is to check if the divisor fits into 1 and it doesn't,
-    //       the next step is to check if the divisor fits into 10, but the computer will see that as 10 (base 10)
-    //       I will have to convert each step of the division
-    //       Should I just use conversion for the entire process, or understand division more to find another way?
-    //       At this point, I think conversion is the only way, but there's always another way. This is just the way I see.
-    //       Instead of asking AI this question, I'll continue studying the foundations of division to find my own answer
-    //       Continue researching the fundamentals of division
-    //       Division algorithm > simple conversion has been settled upon
-    //       I guess with binary either a divisor fits into a dividend digit, or it doesn't. Binary, yes or no. 1 or 0
-    //          So then, with base 3, it's now either 0, 1 or 2 that can fit into a dividend? (basically)
+    //      I might need to use calc_mul() to determine how many times a divisor fits into a dividend
 
 }
 // XXX: END OF DIVISION FUNCTION ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
