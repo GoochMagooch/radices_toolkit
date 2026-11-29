@@ -1078,6 +1078,8 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     printf("\n");
 
     for (int i = 0; i < iterator; i++) {
+        // FIX: divisor_integer IS 0??? HOW IS THIS EFFECTING THE CODE?
+        //      AFTER FIGURING THIS OUT MOVE BACK DOWN TO 1129
         if (divisor_integer > temp_dividend) { // NOTE: IN RADIX
             printf("IF STATEMENT: \n");
             // increments temp_dividend by the next digit in dividend
@@ -1086,7 +1088,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             //      20 / 4 returns [0, 5]
             //      100 / 5 returns [0, 2, 20]
             //      100 / 20 returns [0, 5, 50]
-            //      HMMMMMMMMMM
+            //      THE FIRST DIGIT IS 0 BECAUSE div
             //      THEN THE final_quotient ARRAY RETURNS [0, 4] WHICH IS TECHNICALLY CORRECT? I THINK
             //      NEXT STEP IS TO SEE IF THERE'S A BETTER WAY TO RETURN THE QUOTIENT
             //          THE DIVISION I KNOW IS STILL OFF BUT I WANT A BETTER WAY TO RETURN ANSWERS BEFORE I START WORKING ON RETURNING CORRECT ANSWERS
@@ -1127,7 +1129,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             //      final_quotient will become an int that is incremented in its own way
             temp_dividend = temp_dividend * r + dividend[i+1];
             // 200 / 5
-            //  First 2 / 5 won't work (if clause), 2 becomes 20
+            //  First 2 / 5 won't work (if clause), 2 becomes 20 - where does this 2 come from?
             //  20 / 5 turns into 4 (else clause), 20 becomes 200
             //  200 / 5? I don't think so
             //  It's like I would need to perform 200 / 5 but only keep the second digit (0) so 4 is incremented to 40
