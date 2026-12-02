@@ -1053,6 +1053,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     int multiplier = 1;
 
     // FIX: FIRST THING TO FIX - 255 TURNS INTO 12 - 2 + 5 + 5 NOT WHAT I WANT, I WANT 255
+    //      This is probably why multiplier is up above
     int divisor_integer = 0;
     for (int i = 0; i < iterator; i++) {
         divisor_integer += divisor[i];
