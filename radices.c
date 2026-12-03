@@ -1052,6 +1052,12 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     // set a counter to count the number of times the divisor is attempting to fit within the dividend (dividend_digits - 1)
     int multiplier = 1;
 
+    // First find the number of digits in divisor
+    // Next set multiplier to 1 + 0s == (number of digits in divisor) - 1
+    // 255 would be 100
+    // 2555 would be 1000
+    // Set the calculation to divisor_integer += divisor[i] * multiplier
+    //                        multiplier / 10
     // FIX: FIRST THING TO FIX - 255 TURNS INTO 12 - 2 + 5 + 5 NOT WHAT I WANT, I WANT 255
     //      This is probably why multiplier is up above
     int divisor_integer = 0;
