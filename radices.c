@@ -1056,7 +1056,8 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     //      This is probably why multiplier is up above
     int divisor_integer = 0;
     for (int i = 0; i < iterator; i++) {
-        divisor_integer += divisor[i];
+        divisor_integer += divisor[i] * multiplier; // FIX: WRONG TRY AGAIN
+        multiplier++;
     }
     printf("divisor_integer: %d\n", divisor_integer);
 
