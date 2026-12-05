@@ -1048,14 +1048,22 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     // DIVISOR DOESN'T NEED TO BE SEPARATED INTO INDIVIDUAL DIGITS. THE DIVIDEND NEEDS TO BE DIVIDED BY THE DIVISOR,
     // INCREMENTALLY MOVING TO THE RIGHT OF THE DIVIDEND
     //
-    // count the number of dividend digits
-    // set a counter to count the number of times the divisor is attempting to fit within the dividend (dividend_digits - 1)
-    int multiplier = 1;
 
-    // First find the number of digits in divisor
-    // Next set multiplier to 1 + 0s == (number of digits in divisor) - 1
-    // 255 would be 100
-    // 2555 would be 1000
+    // sets multiplier to number of digits in divisor
+    // FIX: DIVISOR OF 255 SETS divisor_digit_count TO 3 WHICH IS CORRECT
+    int divisor_digit_count = 0;
+    for (int i = 0; i < iterator; i++) {
+        divisor_digit_count++;
+    }
+
+    printf("divisor_digit_count: %d\n", divisor_digit_count);
+
+    // FIX: multiplier NEEDS TO BE 100
+    int multiplier = 0;
+    for (int i = 0; i < divisor_digit_count; i++) {
+        printf("ur gay\n");
+    }
+
     // Set the calculation to divisor_integer += divisor[i] * multiplier
     //                        multiplier / 10
     // FIX: FIRST THING TO FIX - 255 TURNS INTO 12 - 2 + 5 + 5 NOT WHAT I WANT, I WANT 255
@@ -1070,7 +1078,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     // commenting out just in case I need it again
     int *final_quotient = malloc(iterator * sizeof(int));
     int final_quotient_cap = 1;
-    //      First I need to figure out the length of final_quotient. 
+    //      First I need to figure out the length of final_quotient.
     //      then I need to figure out how to find the appropriate iteration limit to print the elements
 
     int temp_dividend = dividend[0];
