@@ -1050,7 +1050,6 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     //
 
     // sets multiplier to number of digits in divisor
-    // FIX: DIVISOR OF 255 SETS divisor_digit_count TO 3 WHICH IS CORRECT
     int divisor_digit_count = 0;
     for (int i = 0; i < iterator; i++) {
         divisor_digit_count++;
@@ -1058,11 +1057,11 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
 
     printf("divisor_digit_count: %d\n", divisor_digit_count);
 
-    // FIX: multiplier NEEDS TO BE 100
-    int multiplier = 0;
-    for (int i = 0; i < divisor_digit_count; i++) {
-        printf("ur gay\n");
+    int multiplier = 1;
+    for (int i = 0; i < (divisor_digit_count-1); i++) {
+        multiplier *= 10;
     }
+    printf("multiplier: %d\n", multiplier);
 
     // Set the calculation to divisor_integer += divisor[i] * multiplier
     //                        multiplier / 10
