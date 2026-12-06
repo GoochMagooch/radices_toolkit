@@ -1063,22 +1063,24 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     }
     printf("multiplier: %d\n", multiplier);
 
-    // Set the calculation to divisor_integer += divisor[i] * multiplier
-    //                        multiplier / 10
-    // FIX: FIRST THING TO FIX - 255 TURNS INTO 12 - 2 + 5 + 5 NOT WHAT I WANT, I WANT 255
-    //      This is probably why multiplier is up above
+    // sets divisor to an integer
     int divisor_integer = 0;
     for (int i = 0; i < iterator; i++) {
-        divisor_integer += divisor[i] * multiplier; // FIX: WRONG TRY AGAIN
-        multiplier++;
+        printf("divisor[i]: %d\n", divisor[i]);
+
+        printf("divisor_integer before calculations: %d\n", divisor_integer);
+        divisor_integer += divisor[i] * multiplier;
+        printf("divisor_integer after calculations: %d\n", divisor_integer);
+
+        printf("multiplier before calculation: %d\n", multiplier);
+        multiplier = multiplier / r;
+        printf("multiplier after calculation: %d\n\n", multiplier);
     }
     printf("divisor_integer: %d\n", divisor_integer);
 
     // commenting out just in case I need it again
     int *final_quotient = malloc(iterator * sizeof(int));
     int final_quotient_cap = 1;
-    //      First I need to figure out the length of final_quotient.
-    //      then I need to figure out how to find the appropriate iteration limit to print the elements
 
     int temp_dividend = dividend[0];
     int len_of_dividend = iterator;
@@ -1091,8 +1093,6 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     printf("\n");
 
     for (int i = 0; i < iterator; i++) {
-        // FIX: divisor_integer IS 0??? HOW IS THIS EFFECTING THE CODE?
-        //      AFTER FIGURING THIS OUT MOVE BACK DOWN TO 1129
         if (divisor_integer > temp_dividend) { // NOTE: IN RADIX
             printf("IF STATEMENT: \n");
             // increments temp_dividend by the next digit in dividend
