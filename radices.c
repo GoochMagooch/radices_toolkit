@@ -1101,8 +1101,8 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             //      20 / 4 returns [0, 5]
             //      100 / 5 returns [0, 2, 20]
             //      100 / 20 returns [0, 5, 50]
-            //      THE FIRST DIGIT IS 0 BECAUSE div
-            //      THEN THE final_quotient ARRAY RETURNS [0, 4] WHICH IS TECHNICALLY CORRECT? I THINK
+            //      FIGURE OUT WHY
+            //
             //      NEXT STEP IS TO SEE IF THERE'S A BETTER WAY TO RETURN THE QUOTIENT
             //          THE DIVISION I KNOW IS STILL OFF BUT I WANT A BETTER WAY TO RETURN ANSWERS BEFORE I START WORKING ON RETURNING CORRECT ANSWERS
             //          would this work for every base?
