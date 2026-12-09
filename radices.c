@@ -988,6 +988,7 @@ void calc_mul(int *num1, int *num2, int iterator, int r, int muls) {
 
 // XXX: START OF DIVISION FUNCTION ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 void calc_div(int *dividend, int *divisor, int iterator, int r) {
+    // FIX: NEEDS FUNCTIONALITY FOR REMAINDERS
     // THERE WILL BE A CHECK TO SEE IF num2 IS LARGER THAN num1
 
     // The mechanics of long division are identical across every positional number system (radix).
@@ -1101,7 +1102,9 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             //      20 / 4 returns [0, 5]
             //      100 / 5 returns [0, 2, 20]
             //      100 / 20 returns [0, 5, 50]
-            //      FIGURE OUT WHY
+            //      divisor_integer HAS NOT BEEN GREATER THAN temp_dividend ON THE FIRST ITERATION SO FAR. THEREFORE THE FIRST DIGIT
+            //      ADDED TO final_quotient HAS BEEN 0. THERE SHOULD BE FUNCTIONALITY SO THAT NO DIVISOR IS EVERY GREATER THAN THE DIVIDEND, 
+            //      WHICH MEANS THE FIRST DIGIT MUST ALWAYS BE THE FIRST CALCULATION INSTEAD OF 0
             //
             //      NEXT STEP IS TO SEE IF THERE'S A BETTER WAY TO RETURN THE QUOTIENT
             //          THE DIVISION I KNOW IS STILL OFF BUT I WANT A BETTER WAY TO RETURN ANSWERS BEFORE I START WORKING ON RETURNING CORRECT ANSWERS
