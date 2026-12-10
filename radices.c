@@ -1117,7 +1117,8 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     // XXX: QUESTION: how to check if a divisor fits into a dividend without conversion?
     //      For binary it's simple to see if a divisor fits into a dividend. It either does or it doesn't.
     //      However, in Base 3, divisors can fit once or twice. Does that not require conversion?
-    //       NOTE: RUN CHECK TO SEE HOW MANY TIMES A DIVISOR FITS INTO A DIVIDEND DIGIT? SET IT TO r?
+    //       NOTE: CHECK TO SEE HOW MANY TIMES A DIVISOR FITS INTO A DIVIDEND DIGIT? SET IT TO r?
+    //             IF DIVISOR FITS INTO A DIVIDEND DIGIT, THE NEXT STEP IS TO CALCULATE HOW MANY TIMES WITHOUT GOING OVER.
 
     //      21 (7) can fit into 210 (21) 3 times, but that's only because 7 fits into 21 3 times. Converted.
     //      Is there a way of calculating that 21 (3) fits into 210 (3) 3 times without converting?
@@ -1136,9 +1137,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     //          because 36 (10) / 9 (10) is 4(10) or in other words 210 (4) / 21 (4) is 10 (4)
     //          Does this mean I can just divide in base 10 and it'll end up as the correct radices conversion?
     //      I might need to use calc_mul() to determine how many times a divisor fits into a dividend
-
-}
-// XXX: END OF DIVISION FUNCTION ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+} // XXX: END OF DIVISION FUNCTION ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 void radices_calculator() {
     clear();
