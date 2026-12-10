@@ -1086,6 +1086,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     }
     printf("\n");
 
+    // NOTE: I STILL WANT TO TRY ONLY INCREMENTING A DIGIT FOR FINAL QUOTIENT
     for (int i = 0; i < iterator; i++) {
         if (divisor_integer > temp_dividend) { // NOTE: IN RADIX
             printf("IF STATEMENT: \n");
