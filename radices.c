@@ -1160,11 +1160,14 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
 
     // FIX: 100 / 10 returns 1 1 1
     //      20 / 5 returns 0 0
-    printf("final_quotient test printing: ");
+    printf("final_quotient test printing: "); // NOTE: PRINT LAST ELEMENT FROM final_quotient
     for (int i = 0; i < iterator; i++) {
         printf("%d ", final_quotient[i]);
     }
     printf("\n");
+
+    // THIS WORKED SO NOW IT'S TIME TO TEST OTHER RADICES
+    printf("FINAL QUOTIENT: %d\n", final_quotient[iterator-1]);
 
     // NOTE: NEXT STEP: WRITE OUT WHAT 20 / 5 SHOULD LOOK LIKE WITH THE CURRENT CODE THEN COMPARE WITH WHAT IS RETURNED
 
