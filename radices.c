@@ -1015,13 +1015,6 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     int next_digit = 0;
     int new_working_value = (current_remainder * r) + next_digit;
 
-    // FIRST DIVISION PROBLEM WILL BE 110111 / 1100 IN BINARY
-
-    // DIVIDEND WILL LIKELY NEED TO BE SEPARATED INTO INDIVIDUAL DIGITS.
-    // EACH TIME A DIVISOR DOESN'T GO INTO A DIVIDEND, ADD THE NEXT DIVISOR DIGIT TO MAIN DIVISOR?
-    // DIVISION WILL BE MORE EFFECTIVE USING DECIMALS
-    // BASE FIRST DRAFT OF CODE ON 101(2) / 10(2)
-
     clear();
     menu_banner();
     // NOTE: DIVIDEND AND DIVISOR BOTH PRINT CORRECTLY
@@ -1098,78 +1091,30 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             printf("IF STATEMENT: \n");
             // increments temp_dividend by the next digit in dividend
             printf("temp_dividend before increment: %d\n", temp_dividend);
-            // FIX: 20 / 5 returns [0, 4]
-            //      20 / 4 returns [0, 5]
-            //      100 / 5 returns [0, 2, 20]
-            //      100 / 20 returns [0, 5, 50]
-            //      divisor_integer HAS NOT BEEN GREATER THAN temp_dividend ON THE FIRST ITERATION SO FAR. THEREFORE THE FIRST DIGIT
-            //      ADDED TO final_quotient HAS BEEN 0. THERE SHOULD BE FUNCTIONALITY SO THAT NO DIVISOR IS EVERY GREATER THAN THE DIVIDEND, 
-            //      WHICH MEANS THE FIRST DIGIT MUST ALWAYS BE THE FIRST CALCULATION INSTEAD OF 0
-            //      WHAT IF I JUST SET THE FINAL OUTPUT TO THE FINAL ELEMENT OF final_quotient? HMMM
-            //
-            //      NEXT STEP IS TO SEE IF THERE'S A BETTER WAY TO RETURN THE QUOTIENT
-            //          THE DIVISION I KNOW IS STILL OFF BUT I WANT A BETTER WAY TO RETURN ANSWERS BEFORE I START WORKING ON RETURNING CORRECT ANSWERS
-            //          would this work for every base?
-            //          I could perform the same calculation that increments temp_dividend?
-            //          Also, wouldn't I need to perform the below calculation within the else clause as well, so temp_dividend changes accordingly?
-            //      FIND A BETTER WAY TO RETURN OUTPUT
-            //          STEP 1: FIGURE OUT WHY THESE OUTPUTS TAKE PLACE
-            //          I think final_quotient holds a 0 originally, therefore calculations are being added to the array alongside the 0
-            //          Actually, it starts out with as many 0s as iterator (I think)
-            //          I think I'll just set a variable that's incremented the same way as below
-            //          List reasons why it might not work
-            //          I don't think this is the same as multiplication, addition, or subtraction in that it requires multiple calculations for 
-            //              every digit of both numbers. Division works with a single number that is then being used to divide another number that 
-            //              will need to be broken down, but it's only that number. I think an output of a single digit would work.
-            //              I really don't think I need to output as an array
-            //              I have decided to not use an array then do some testing
-            temp_dividend = temp_dividend * r + dividend[i+1]; // FIX: this should be the only necessary formula to increment temp_dividend
+            temp_dividend = temp_dividend * r + dividend[i+1];
             printf("temp_dividend after increment: %d\n", temp_dividend);
         } else {
             printf("ELSE STATEMENT: \n");
-    //      calculation to find how many times the divisor goes into temp_dividend?
-    //      this is the point where basic division and conversion takes place?
-    //      maybe explore more division algorithm
-    //      This part of the condition will also need to add temp_dividend / divisor to the final quotient
-    //      I almost think that just doing division in base 10 will work. 1001 (2) will go into 1010 (2) whether that's in binary or decimal...hmmmm
-    //      final_quotient = divisor / temp_dividend; ??? final_quotient needs to be an array? final_quotient probably needs to be an array
-    //      ^ no, a digit needs to be added, the variable won't be incremented.
             printf("final_quotient[%d] before assingment: %d\n", i, final_quotient[i]);
             final_quotient[i] = (temp_dividend / divisor_integer); // Assigns final_quotient the quotient of the current temp_dividend and the divisor
             final_quotient = realloc(final_quotient, final_quotient_cap * sizeof(int)); // Reallocates final_quotient with one more space
             printf("final_quotient[%d] after assingment: %d\n", i, final_quotient[i]);
             final_quotient_cap++;
-            // FIX: SAME CONCEPT FOR CHANGING temp_dividend BUT DIFFERENT FORMULA I THINK
-            //      I guess I would just divide temp_dividend by divisor_integer?
-            //      Well in the if statement I'm just trying to add the next digit to temp_dividend. What am I trying to do here?
-            //      The same thing right? But what happens when temp_dividend is divisible by divisor_integer?
-            //      final_quotient will become an int that is incremented in its own way
             temp_dividend = temp_dividend * r + dividend[i+1];
-            // 200 / 5
-            //  First 2 / 5 won't work (if clause), 2 becomes 20 - where does this 2 come from?
-            //  20 / 5 turns into 4 (else clause), 20 becomes 200
-            //  200 / 5? I don't think so
-            //  It's like I would need to perform 200 / 5 but only keep the second digit (0) so 4 is incremented to 40
-            //  AAAAAAAAAHHHHHHHHHHHHHHHHHHHHHHH
-            //  It doesn't work, but it also wouldn't work with an array. Wouldn't I get [4, 40]?
-            //  OH THAT'S WHY I'M GETTING [0, 5, 50] WHEN I PERFORM 100 / 20. IT'S DOING 100 / 2 AND THEN 100 / 5 HMMMMM
-            //  So an int probably won't work, then how do I get an array to work?
-            //  I feel like I would need to do the same thing as if it was an int: Ln 1133
         }
     }
 
     // FIX: 100 / 10 returns 1 1 1
     //      20 / 5 returns 0 0
-    printf("final_quotient test printing: "); // NOTE: PRINT LAST ELEMENT FROM final_quotient
+    printf("final_quotient test printing: ");
     for (int i = 0; i < iterator; i++) {
         printf("%d ", final_quotient[i]);
     }
     printf("\n");
 
-    // THIS WORKED SO NOW IT'S TIME TO TEST OTHER RADICES
+    // NOTE: THIS WORKED SO NOW IT'S TIME TO TEST OTHER RADICES
+    //       OTHER RADICES DID NOT WORK. COULD HAVE SOMETHING TO DO WITH LN 1090
     printf("FINAL QUOTIENT: %d\n", final_quotient[iterator-1]);
-
-    // NOTE: NEXT STEP: WRITE OUT WHAT 20 / 5 SHOULD LOOK LIKE WITH THE CURRENT CODE THEN COMPARE WITH WHAT IS RETURNED
 
     // XXX: QUESTION: how to check if a divisor fits into a dividend without conversion?
     //      For binary it's simple to see if a divisor fits into a dividend. It either does or it doesn't.
