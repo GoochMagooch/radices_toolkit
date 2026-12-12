@@ -1052,8 +1052,10 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     printf("divisor_digit_count: %d\n", divisor_digit_count);
 
     int multiplier = 1;
+    int dividend_digit_count = 1;
     for (int i = 0; i < (divisor_digit_count-1); i++) {
         multiplier *= 10;
+        divisor_digit_count *= 10;
     }
     printf("multiplier: %d\n", multiplier);
 
@@ -1072,9 +1074,13 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     }
     printf("divisor_integer: %d\n", divisor_integer);
 
+    /*
     // commenting out just in case I need it again
     int *final_quotient = malloc(iterator * sizeof(int));
     int final_quotient_cap = 1;
+    */
+
+    int final_quotient = 0;
 
     int temp_dividend = dividend[0];
     int len_of_dividend = iterator;
@@ -1088,6 +1094,11 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
 
     // NOTE: I STILL WANT TO TRY ONLY INCREMENTING A DIGIT FOR FINAL QUOTIENT
     //       TIME TO REMOVE final_quotient ARRAY
+    //
+    //       I COULD MAKE THIS A WHILE LOOP
+    //          DECREMENT DIVIDEND AS CALCULATIONS RUN
+    //          I GUESS STOP THE WHILE LOOP WHEN DIVIDEND NO LONGER FITS?
+    //          WHEN THE WHILE LOOP STOPS EITHER RETURN THE FINAL QUOTIENT OR THE FINAL QUOTIENT PLUS REMAINING DIGITS (REMAINDER)
     for (int i = 0; i < iterator; i++) {
         if (divisor_integer > temp_dividend) { // NOTE: IN RADIX
             printf("IF STATEMENT: \n");
@@ -1095,22 +1106,44 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             printf("temp_dividend before increment: %d\n", temp_dividend);
             temp_dividend = temp_dividend * r + dividend[i+1];
             printf("temp_dividend after increment: %d\n", temp_dividend);
+            dividend_digit_count = dividend_digit_count / r;
         } else {
             printf("ELSE STATEMENT: \n");
+
+            /*
             printf("final_quotient[%d] before assingment: %d\n", i, final_quotient[i]);
             final_quotient[i] = (temp_dividend / divisor_integer); // Assigns final_quotient the quotient of the current temp_dividend and the divisor
             final_quotient = realloc(final_quotient, final_quotient_cap * sizeof(int)); // Reallocates final_quotient with one more space
             printf("final_quotient[%d] after assingment: %d\n", i, final_quotient[i]);
             final_quotient_cap++;
+            */
+
+            // temp_dividend needs to be reset?
+            // 60001 / 2000 would result in 3 with this while loop once temp_dividend becomes 6000
+            // but then temp_dividend becomes 60001 so the next digit will become 3 again with a remainder of 1
+            //
+            // subtract divisor from dividend until a remainder or 0 remains?
+            // it would work with base 10 but what about other radices
+            // test with other radices
+            int temp_dividend_dec = temp_dividend;
+            int counter = 0;
+            while (temp_dividend_dec >= divisor_integer) {
+                temp_dividend_dec = temp_dividend_dec - divisor_integer;
+                counter++;
+            }
+            final_quotient += counter * dividend_digit_count;
             temp_dividend = temp_dividend * r + dividend[i+1];
+            dividend_digit_count = dividend_digit_count / r;
         }
     }
 
+    /*
     printf("final_quotient test printing: ");
     for (int i = 0; i < iterator; i++) {
         printf("%d ", final_quotient[i]);
     }
     printf("\n");
+    */
 
     // NOTE: THIS WORKED SO NOW IT'S TIME TO TEST OTHER RADICES
     //       OTHER RADICES DID NOT WORK. COULD HAVE SOMETHING TO DO WITH LN 1090
