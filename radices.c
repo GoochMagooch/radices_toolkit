@@ -1123,8 +1123,8 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             // but then temp_dividend becomes 60001 so the next digit will become 3 again with a remainder of 1
             //
             // subtract divisor from dividend until a remainder or 0 remains?
-            // it would work with base 10 but what about other radices
-            // test with other radices
+            // it could work with base 10 but what about other radices, but would need to test with other radices
+            // also, what to do when the if clause is triggered?
             int temp_dividend_dec = temp_dividend;
             int counter = 0;
             while (temp_dividend_dec >= divisor_integer) {
