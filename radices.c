@@ -1126,6 +1126,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             // it could work with base 10 but what about other radices, but would need to test with other radices
             // also, what to do when the if clause is triggered?
             // I don't think I need an if clause if this is what I'm doing, only a while loop that subtracts until remainder or 0
+            // I won't remove the entire for loop, just comment it out and create the while loop to test
             int temp_dividend_dec = temp_dividend;
             int counter = 0;
             while (temp_dividend_dec >= divisor_integer) {
