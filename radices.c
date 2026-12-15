@@ -1092,6 +1092,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     }
     printf("\n");
 
+    /*
     // NOTE: I STILL WANT TO TRY ONLY INCREMENTING A DIGIT FOR FINAL QUOTIENT
     //       TIME TO REMOVE final_quotient ARRAY
     //
@@ -1110,13 +1111,11 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
         } else {
             printf("ELSE STATEMENT: \n");
 
-            /*
             printf("final_quotient[%d] before assingment: %d\n", i, final_quotient[i]);
             final_quotient[i] = (temp_dividend / divisor_integer); // Assigns final_quotient the quotient of the current temp_dividend and the divisor
             final_quotient = realloc(final_quotient, final_quotient_cap * sizeof(int)); // Reallocates final_quotient with one more space
             printf("final_quotient[%d] after assingment: %d\n", i, final_quotient[i]);
             final_quotient_cap++;
-            */
 
             // temp_dividend needs to be reset?
             // 60001 / 2000 would result in 3 with this while loop once temp_dividend becomes 6000
@@ -1126,7 +1125,6 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             // it could work with base 10 but what about other radices, but would need to test with other radices
             // also, what to do when the if clause is triggered?
             // I don't think I need an if clause if this is what I'm doing, only a while loop that subtracts until remainder or 0
-            // I won't remove the entire for loop, just comment it out and create the while loop to test
             int temp_dividend_dec = temp_dividend;
             int counter = 0;
             while (temp_dividend_dec >= divisor_integer) {
@@ -1137,6 +1135,12 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
             temp_dividend = temp_dividend * r + dividend[i+1];
             dividend_digit_count = dividend_digit_count / r;
         }
+    }
+    */
+
+    int dividend_integer = 0;
+    while(dividend_integer >= divisor_integer) {
+        dividend_integer - divisor_integer;
     }
 
     /*
