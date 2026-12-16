@@ -1138,9 +1138,10 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     }
     */
 
+    int multiplier = iterator - 1;
     int dividend_integer = 0;
     for (int i = 0; i < iterator; i++) {
-        // FIX: convert dividend to dividend_integer
+        dividend_integer = dividend[i] * 10 // AHHHHHHHHHHH
     }
 
     while(dividend_integer >= divisor_integer) {
