@@ -1085,12 +1085,14 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     int temp_dividend = dividend[0];
     int len_of_dividend = iterator;
 
+    /*
     // temp_dividend before calculations
     printf("final_quotient before calculations: ");
     for (int i = 0; i < iterator; i++) {
         printf("%d ", final_quotient[i]);
     }
     printf("\n");
+    */
 
     /*
     // NOTE: I STILL WANT TO TRY ONLY INCREMENTING A DIGIT FOR FINAL QUOTIENT
@@ -1138,10 +1140,16 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     }
     */
 
-    int multiplier = iterator - 1;
+    // NOTE: SUCCESSFUL
+    dividend_digit_count = 1;
+    for (int i = 0; i < (iterator-1); i++) {
+        dividend_digit_count *= 10;
+    }
+    printf("dividend_digit_count: %d\n", dividend_digit_count);
+
     int dividend_integer = 0;
     for (int i = 0; i < iterator; i++) {
-        dividend_integer = dividend[i] * 10 // AHHHHHHHHHHH
+        dividend_integer = dividend[i] * 10; // USE dividend_digit_count TO CALCULATE A DIVIDEND INTEGER
     }
 
     while(dividend_integer >= divisor_integer) {
@@ -1158,7 +1166,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
 
     // NOTE: THIS WORKED SO NOW IT'S TIME TO TEST OTHER RADICES
     //       OTHER RADICES DID NOT WORK. COULD HAVE SOMETHING TO DO WITH LN 1090
-    printf("FINAL QUOTIENT: %d\n", final_quotient[iterator-1]);
+    // printf("FINAL QUOTIENT: %d\n", final_quotient[iterator-1]);
 
     // XXX: QUESTION: how to check if a divisor fits into a dividend without conversion?
     //      For binary it's simple to see if a divisor fits into a dividend. It either does or it doesn't.
