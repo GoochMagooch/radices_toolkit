@@ -1149,12 +1149,14 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
 
     int dividend_integer = 0;
     for (int i = 0; i < iterator; i++) {
-        dividend_integer = dividend[i] * 10; // USE dividend_digit_count TO CALCULATE A DIVIDEND INTEGER
+        dividend_integer += dividend[i] * dividend_digit_count; // USE dividend_digit_count TO CALCULATE A DIVIDEND INTEGER
+        dividend_digit_count / 10; // will need to be / r at some point
     }
 
     while(dividend_integer >= divisor_integer) {
         dividend_integer - divisor_integer;
     }
+    print("QUOTIENT: %d\n", dividend_integer);
 
     /*
     printf("final_quotient test printing: ");
