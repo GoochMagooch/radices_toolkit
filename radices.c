@@ -1043,6 +1043,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     // INCREMENTALLY MOVING TO THE RIGHT OF THE DIVIDEND
     //
 
+    // FIX: FIGURE OUT WHY THIS ISN'T WORKING
     // sets multiplier to number of digits in divisor
     int divisor_digit_count = 0;
     for (int i = 0; i < iterator; i++) {
@@ -1147,16 +1148,18 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     }
     printf("dividend_digit_count: %d\n", dividend_digit_count);
 
+
     int dividend_integer = 0;
     for (int i = 0; i < iterator; i++) {
         dividend_integer += dividend[i] * dividend_digit_count; // USE dividend_digit_count TO CALCULATE A DIVIDEND INTEGER
         dividend_digit_count / 10; // will need to be / r at some point
     }
+    printf("dividend_integer: %d\n", dividend_integer);
 
     while(dividend_integer >= divisor_integer) {
         dividend_integer - divisor_integer;
     }
-    print("QUOTIENT: %d\n", dividend_integer);
+    printf("QUOTIENT: %d\n", dividend_integer);
 
     /*
     printf("final_quotient test printing: ");
