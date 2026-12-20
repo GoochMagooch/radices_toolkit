@@ -1050,7 +1050,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
         divisor_digit_count++;
     }
 
-    printf("divisor_digit_count: %d\n", divisor_digit_count);
+    printf("divisor_digit_count: %d\n", divisor_digit_count); // NOTE: CORRECT
 
     int multiplier = 1;
     int dividend_digit_count = 1;
@@ -1058,7 +1058,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
         multiplier *= 10;
         divisor_digit_count *= 10;
     }
-    printf("multiplier: %d\n", multiplier);
+    printf("multiplier: %d\n", multiplier); // FIX: FALSE
 
     // sets divisor to an integer
     int divisor_integer = 0;
