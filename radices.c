@@ -1059,6 +1059,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
         divisor_digit_count *= 10;
     }
     printf("multiplier: %d\n", multiplier); // FIX: FALSE
+                                            // if divisor_digit_count is 3 then it should run twice and multiplier should be 1000000000
 
     // sets divisor to an integer
     int divisor_integer = 0;
