@@ -1054,9 +1054,10 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
 
     int multiplier = 1;
     int dividend_digit_count = 1;
+    printf("divisor_digit_count - 1: %d\n", (divisor_digit_count-1));
     for (int i = 0; i < (divisor_digit_count-1); i++) {
         multiplier *= 10;
-        divisor_digit_count *= 10;
+        divisor_digit_count *= 10; // FIX: MULTIPLYING divisor_digit_count
         printf("multiplier on iteration %d: %d\n", i, multiplier);
     }
     printf("multiplier after iterations: %d\n", multiplier); // FIX: FOR 255 / 10 IT'S ITERATING 9 TIMES
