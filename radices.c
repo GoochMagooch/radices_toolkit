@@ -1149,7 +1149,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     printf("dividend_digit_count: %d\n", dividend_digit_count);
 
 
-    int dividend_integer = 0;
+    int dividend_integer = 0; // FIX: NEXT THING TO WORK ON
     for (int i = 0; i < iterator; i++) {
         dividend_integer += dividend[i] * dividend_digit_count; // USE dividend_digit_count TO CALCULATE A DIVIDEND INTEGER
         dividend_digit_count / 10; // will need to be / r at some point
