@@ -992,7 +992,8 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     // THERE WILL BE A CHECK TO SEE IF num2 IS LARGER THAN num1
 
     // NOTE: STOP WORK ON EVERYTHING ELSE AND START RESEARCHING THE MECHANICS OF DIVISION ACROSS ALL RADICES
-    // The mechanics of long division are identical across every positional number system (radix) - research this line of text
+    // The mechanics of long division are identical across every positional number system (radix)
+    //     N = D * Q + R Where N is the dividend, D is the divisor, Q is the quotient, and R is the remainder (0 <= R < D)
     //     The only thing that changes is the base b, which dictates your counting digits (0 to b-1)
     //     and the value of each place column.
     // for (int i = 0; i < r; i++) {
