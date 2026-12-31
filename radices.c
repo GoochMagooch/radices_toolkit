@@ -993,8 +993,9 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
 
     // NOTE: STOP WORK ON EVERYTHING ELSE AND START RESEARCHING THE MECHANICS OF DIVISION ACROSS ALL RADICES
     // The mechanics of long division are identical across every positional number system (radix)
-    //     N = D * Q + R Where N is the dividend, D is the divisor, Q is the quotient, and R is the remainder (0 <= R < D)
+    //     dividend = divisor * quotient + remainder (0 <= remainder < divisor) FIGURE OUT HOW TO APPLY THIS
     //     what are these variables going to be named within this program?
+    //     
     //     The only thing that changes is the base b, which dictates your counting digits (0 to b-1)
     //     and the value of each place column.
     // for (int i = 0; i < r; i++) {
