@@ -995,7 +995,9 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     // The mechanics of long division are identical across every positional number system (radix)
     //     dividend = divisor * quotient + remainder (0 <= remainder < divisor) FIGURE OUT HOW TO APPLY THIS
     //     what are these variables going to be named within this program?
-    //     
+    //
+    //     STUDY DIVISION IN BASE 7 IN GEMINI
+    // 
     //     The only thing that changes is the base b, which dictates your counting digits (0 to b-1)
     //     and the value of each place column.
     // for (int i = 0; i < r; i++) {
