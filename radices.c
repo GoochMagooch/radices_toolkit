@@ -997,6 +997,7 @@ void calc_div(int *dividend, int *divisor, int iterator, int r) {
     //     what are these variables going to be named within this program?
     //
     //     STUDY DIVISION IN BASE 7 IN GEMINI
+    //     Multiply divisor, until it fits into part of the dividend, over and over until a quotient is formed, regardless of r
     // 
     //     The only thing that changes is the base b, which dictates your counting digits (0 to b-1)
     //     and the value of each place column.
